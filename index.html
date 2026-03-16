@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Talent — Freelance Recruitment Agency</title>
+<meta name="description" content="Nexus Talent connects world-class freelancers with innovative companies. Browse Data Entry, Translation, Copywriting, and Logo Design roles.">
+
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexustalent.io/">
+<meta property="og:title" content="Nexus Talent — Freelance Recruitment Agency">
+<meta property="og:description" content="Browse top freelance roles in Data Entry, Translation, Copywriting & Logo Design. Apply today and download your contract instantly.">
+<meta property="og:image" content="https://nexustalent.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://nexustalent.io/">
+<meta name="twitter:title" content="Nexus Talent — Freelance Recruitment Agency">
+<meta name="twitter:description" content="Browse top freelance roles in Data Entry, Translation, Copywriting & Logo Design. Apply today and download your contract instantly.">
+<meta name="twitter:image" content="https://nexustalent.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05050D;
+    --surface: #0D0D1A;
+    --card: #111120;
+    --border: rgba(255,255,255,0.07);
+    --accent: #00E5FF;
+    --accent2: #7B61FF;
+    --accent3: #FF6B6B;
+    --text: #E8EAF0;
+    --muted: #6B7280;
+    --white: #FFFFFF;
+    --glow: 0 0 40px rgba(0,229,255,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 5%; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(5,5,13,0.75); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border); transition: all 0.3s;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--white); letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); }
+  .nav-cta { background: var(--accent); color: #000; border: none; padding: 10px 22px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,229,255,0.35); }
+
+  .page { display: none; padding-top: 80px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { min-height: calc(100vh - 80px); display: flex; align-items: center; padding: 80px 5% 60px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,229,255,0.07) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(123,97,255,0.08) 0%, transparent 60%); }
+  .hero-grid { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%); }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.25); border-radius: 100px; padding: 6px 16px; font-size: 0.78rem; font-weight: 500; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 28px; animation: fadeUp 0.6s ease both; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.6rem, 5.5vw, 4.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: var(--white); margin-bottom: 24px; animation: fadeUp 0.6s 0.1s ease both; }
+  h1 .highlight { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 40px; font-weight: 300; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #00B4CC); color: #000; border: none; padding: 14px 30px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,229,255,0.4); }
+  .btn-outline { background: transparent; color: var(--white); border: 1px solid var(--border); padding: 14px 30px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.05); }
+  .hero-stats { display: flex; gap: 48px; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); animation: fadeUp 0.6s 0.4s ease both; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; color: var(--white); letter-spacing: -0.04em; }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .section { padding: 90px 5%; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--white); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 16px; }
+  .section-sub { color: var(--muted); max-width: 520px; font-size: 1rem; font-weight: 300; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 52px; }
+  .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; transition: all 0.3s; position: relative; overflow: hidden; }
+  .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: opacity 0.3s; }
+  .feature-card:hover { border-color: rgba(0,229,255,0.2); transform: translateY(-3px); box-shadow: var(--glow); }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(0,229,255,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 1.4rem; }
+  .feature-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+  .feature-text { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  .industries-section { background: var(--surface); }
+  .pills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .pill { background: var(--card); border: 1px solid var(--border); border-radius: 100px; padding: 10px 22px; font-size: 0.88rem; color: var(--muted); transition: all 0.2s; cursor: default; }
+  .pill:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.07); }
+
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 52px; }
+  .process-step { position: relative; padding: 28px 24px 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: rgba(0,229,255,0.12); line-height: 1; margin-bottom: 12px; }
+  .step-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+  .step-text { font-size: 0.88rem; color: var(--muted); }
+
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 48px; }
+  .testimonial { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+  .testimonial-text { font-size: 0.92rem; color: var(--text); font-style: italic; margin-bottom: 20px; line-height: 1.7; }
+  .testimonial-text::before { content: '\201C'; font-size: 1.5rem; color: var(--accent); font-style: normal; display: block; margin-bottom: 4px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent2), var(--accent)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; color: white; }
+  .author-name { font-weight: 600; font-size: 0.88rem; color: var(--white); }
+  .author-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* JOBS */
+  .jobs-hero { padding: 70px 5% 40px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, rgba(0,229,255,0.04) 0%, transparent 100%); }
+  .jobs-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+  .filter-btn { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 18px; font-size: 0.85rem; color: var(--muted); cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .filter-btn:hover, .filter-btn.active { background: rgba(0,229,255,0.1); border-color: var(--accent); color: var(--accent); }
+  .jobs-grid { padding: 50px 5%; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+  .job-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+  .job-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent2), var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .job-card:hover { border-color: rgba(0,229,255,0.2); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+  .job-card:hover::after { transform: scaleX(1); }
+  .job-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+  .job-logo { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: 1px solid var(--border); background: var(--surface); }
+  .job-badge { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; padding: 5px 12px; border-radius: 100px; }
+  .badge-remote { background: rgba(0,229,255,0.12); color: var(--accent); }
+  .badge-contract { background: rgba(123,97,255,0.12); color: var(--accent2); }
+  .badge-part { background: rgba(255,107,107,0.12); color: var(--accent3); }
+  .job-title { font-family: 'Syne', sans-serif; font-size: 1.12rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .job-company { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+  .job-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+  .job-tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); }
+  .job-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); }
+  .job-rate { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+  .job-rate span { font-size: 0.75rem; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .apply-btn { background: linear-gradient(135deg, var(--accent), #00B4CC); color: #000; border: none; padding: 9px 20px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: all 0.2s; }
+  .apply-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,229,255,0.4); }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 24px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .modal-header { padding: 32px 32px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; }
+  .modal-title { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--white); }
+  .modal-close { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.07); border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .modal-close:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+  .modal-body { padding: 28px 32px 32px; }
+
+  /* FORMS */
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+  .form-label span { color: var(--accent3); }
+  .form-input, .form-select, .form-textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text); transition: all 0.2s; outline: none; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,229,255,0.1); }
+  .form-select { appearance: none; cursor: pointer; }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+  .submit-btn { width: 100%; background: linear-gradient(135deg, var(--accent), #00B4CC); color: #000; border: none; padding: 16px; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.25s; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,229,255,0.4); }
+
+  .success-state { display: none; text-align: center; padding: 20px 0; }
+  .success-icon { width: 72px; height: 72px; border-radius: 50%; background: rgba(0,229,255,0.12); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 24px; animation: scaleIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes scaleIn { from{transform:scale(0)} to{transform:scale(1)} }
+  .success-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .success-text { color: var(--muted); margin-bottom: 28px; }
+  .download-contract-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--accent); color: var(--accent); border-radius: 12px; padding: 14px 28px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.25s; text-decoration: none; }
+  .download-contract-btn:hover { background: rgba(0,229,255,0.1); transform: translateY(-2px); }
+
+  /* CONTACT */
+  .contact-layout { padding: 60px 5% 90px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
+  @media(max-width:800px){ .contact-layout{grid-template-columns:1fr} }
+  .contact-info-title { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+  .contact-info-sub { color: var(--muted); margin-bottom: 40px; font-weight: 300; }
+  .contact-cards { display: flex; flex-direction: column; gap: 14px; }
+  .contact-card { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; transition: all 0.2s; }
+  .contact-card:hover { border-color: rgba(0,229,255,0.2); }
+  .contact-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(0,229,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .contact-card-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 2px; }
+  .contact-card-val { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+  .contact-form-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 36px; }
+  .contact-form-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .contact-form-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+
+  /* FOOTER */
+  footer { background: var(--surface); border-top: 1px solid var(--border); padding: 50px 5% 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  @media(max-width:700px){ .footer-grid{grid-template-columns:1fr 1fr} }
+  .footer-brand p { font-size: 0.85rem; color: var(--muted); max-width: 240px; line-height: 1.7; margin-top: 12px; }
+  .footer-col-title { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; cursor: pointer; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 0.82rem; color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  /* ── CONTACT POPUP ── */
+  .contact-fab {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #00B4CC);
+    border: none; cursor: pointer; box-shadow: 0 6px 24px rgba(0,229,255,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; transition: all 0.25s;
+  }
+  .contact-fab:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 12px 32px rgba(0,229,255,0.55); }
+  .contact-popup {
+    position: fixed; bottom: 96px; right: 28px; z-index: 200;
+    width: 300px; background: var(--card);
+    border: 1px solid rgba(0,229,255,0.25); border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px var(--border);
+    overflow: hidden;
+    transform: scale(0.85) translateY(20px); transform-origin: bottom right;
+    opacity: 0; pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.34,1.4,0.64,1);
+  }
+  .contact-popup.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+  .popup-header {
+    background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(123,97,255,0.1));
+    padding: 18px 20px 14px; border-bottom: 1px solid var(--border);
+  }
+  .popup-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+  .popup-sub { font-size: 0.78rem; color: var(--muted); }
+  .popup-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .popup-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    text-decoration: none; transition: all 0.2s;
+  }
+  .popup-row:hover { border-color: rgba(0,229,255,0.3); background: rgba(0,229,255,0.06); }
+  .popup-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .popup-row-label { font-size: 0.72rem; color: var(--muted); }
+  .popup-row-val { font-size: 0.85rem; color: var(--white); font-weight: 500; }
+  .popup-full-btn {
+    margin: 0 16px 16px; display: block; text-align: center;
+    background: linear-gradient(135deg, var(--accent), #00B4CC);
+    color: #000; border: none; padding: 11px; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+  }
+  .popup-full-btn:hover { box-shadow: 0 6px 20px rgba(0,229,255,0.4); }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <span class="nav-logo">NEXUS<span>.</span>TALENT</span>
+  <ul class="nav-links">
+    <li><a class="active" onclick="showPage('home',this)">Home</a></li>
+    <li><a onclick="showPage('jobs',this)">Browse Jobs</a></li>
+    <li><a onclick="showPage('contact',this)">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('jobs',null)">Find Work →</button>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🌐 Freelance Opportunities Worldwide</div>
+      <h1>Connect With<br>Top <span class="highlight">Freelance</span><br>Talent &amp; Clients</h1>
+      <p class="hero-sub">Nexus Talent bridges world-class freelancers with innovative companies. Your next great project — or perfect hire — is one click away.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('jobs',null)">Browse Open Roles</button>
+        <button class="btn-outline" onclick="showPage('contact',null)">Post a Project</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">4.8<span>K+</span></div><div class="stat-label">Active Freelancers</div></div>
+        <div><div class="stat-num">2<span>K+</span></div><div class="stat-label">Projects Matched</div></div>
+        <div><div class="stat-num">98<span>%</span></div><div class="stat-label">Satisfaction Rate</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-label">Why Nexus Talent</div>
+    <div class="section-title">Built for the<br>Modern Workforce</div>
+    <p class="section-sub">Smart matching technology combined with human expertise to find the perfect fit — every time.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Instant Matching</div><p class="feature-text">Our algorithm analyses 40+ signals to match you with the right opportunities in under 24 hours.</p></div>
+      <div class="feature-card"><div class="feature-icon">🛡️</div><div class="feature-title">Vetted Contracts</div><p class="feature-text">Every engagement comes with a legally reviewed freelance agreement protecting both parties.</p></div>
+      <div class="feature-card"><div class="feature-icon">💸</div><div class="feature-title">Transparent Pay</div><p class="feature-text">No hidden fees. Clear rate ranges upfront. Timely payments guaranteed on every project.</p></div>
+      <div class="feature-card"><div class="feature-icon">🌍</div><div class="feature-title">Global Reach</div><p class="feature-text">Access talent and opportunities across 60+ countries with multi-currency payment support.</p></div>
+      <div class="feature-card"><div class="feature-icon">📈</div><div class="feature-title">Career Growth</div><p class="feature-text">Profile building, skill endorsements, and a verified portfolio to boost your market value.</p></div>
+      <div class="feature-card"><div class="feature-icon">🤝</div><div class="feature-title">Dedicated Support</div><p class="feature-text">A real human account manager is assigned to every placement for the duration of the project.</p></div>
+    </div>
+  </section>
+
+  <section class="section industries-section reveal">
+    <div class="section-label">Industries We Serve</div>
+    <div class="section-title">Specialists Across<br>Every Sector</div>
+    <div class="pills">
+      <div class="pill">Software Engineering</div><div class="pill">UI/UX Design</div><div class="pill">Data Science &amp; AI</div><div class="pill">Digital Marketing</div><div class="pill">Content &amp; Copywriting</div><div class="pill">Cybersecurity</div><div class="pill">Finance &amp; Accounting</div><div class="pill">Video Production</div><div class="pill">Product Management</div><div class="pill">DevOps &amp; Cloud</div><div class="pill">Legal &amp; Compliance</div><div class="pill">Blockchain &amp; Web3</div><div class="pill">Motion Graphics</div><div class="pill">SEO &amp; Growth</div><div class="pill">Mobile Development</div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-label">How It Works</div>
+    <div class="section-title">Land Your Next<br>Project in 4 Steps</div>
+    <div class="process-steps">
+      <div class="process-step"><div class="step-num">01</div><div class="step-title">Browse &amp; Apply</div><p class="step-text">Explore curated freelance roles and submit your application directly through our platform.</p></div>
+      <div class="process-step"><div class="step-num">02</div><div class="step-title">Get Matched</div><p class="step-text">Our team reviews your profile and connects you with the best-fit client within 48 hours.</p></div>
+      <div class="process-step"><div class="step-num">03</div><div class="step-title">Sign Contract</div><p class="step-text">Download and sign your Nexus Talent freelance service agreement before work begins.</p></div>
+      <div class="process-step"><div class="step-num">04</div><div class="step-title">Deliver &amp; Earn</div><p class="step-text">Complete the project and receive prompt, secure payment directly to your account.</p></div>
+    </div>
+  </section>
+
+  <section class="section reveal" style="background:var(--surface)">
+    <div class="section-label">Testimonials</div>
+    <div class="section-title">Trusted by Thousands<br>of Freelancers</div>
+    <div class="testimonials-grid">
+      <div class="testimonial"><p class="testimonial-text">Nexus Talent changed the trajectory of my freelance career. Within a week of signing up I had two project offers with better rates than anything I'd found before.</p><div class="testimonial-author"><div class="author-avatar">AK</div><div><div class="author-name">Amara Kone</div><div class="author-role">Senior React Developer</div></div></div></div>
+      <div class="testimonial"><p class="testimonial-text">The contract process was seamless. I felt protected and professional from day one. My account manager was responsive and genuinely helpful throughout.</p><div class="testimonial-author"><div class="author-avatar" style="background:linear-gradient(135deg,#FF6B6B,#FF8E8E)">LM</div><div><div class="author-name">Lucia Martinez</div><div class="author-role">Brand Strategist</div></div></div></div>
+      <div class="testimonial"><p class="testimonial-text">As a data scientist, niche platforms rarely have relevant work. Nexus Talent consistently surfaces high-quality ML and AI projects from serious companies.</p><div class="testimonial-author"><div class="author-avatar" style="background:linear-gradient(135deg,#7B61FF,#A084FF)">JO</div><div><div class="author-name">James Osei</div><div class="author-role">ML Engineer</div></div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="nav-logo">NEXUS<span style="color:var(--accent)">.</span>TALENT</span><p>The world's most trusted freelance recruitment platform. Connecting talent with opportunity since 2019.</p></div>
+      <div><div class="footer-col-title">Platform</div><ul class="footer-links"><li><a onclick="showPage('jobs',null)">Browse Jobs</a></li><li><a>Post a Project</a></li><li><a>How It Works</a></li><li><a>Pricing</a></li></ul></div>
+      <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a>About Us</a></li><li><a>Blog</a></li><li><a>Careers</a></li><li><a onclick="showPage('contact',null)">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Legal</div><ul class="footer-links"><li><a>Privacy Policy</a></li><li><a>Terms of Service</a></li><li><a>Cookie Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span class="footer-copy">© 2026 Nexus Talent Inc. All rights reserved.</span><span class="footer-copy">Made with ♥ for the freelance community</span></div>
+  </footer>
+</div>
+
+<!-- JOBS PAGE -->
+<div id="page-jobs" class="page">
+  <div class="jobs-hero">
+    <div class="section-label">Open Positions</div>
+    <h2 class="section-title">Freelance Roles<br>Waiting for You</h2>
+    <p class="section-sub" style="margin-bottom:0">All roles are 100% remote freelance contracts. Filter by category below.</p>
+    <div class="jobs-filters">
+      <button class="filter-btn active" onclick="filterJobs('all',this)">All Roles</button>
+      <button class="filter-btn" onclick="filterJobs('dataentry',this)">📊 Data Entry</button>
+      <button class="filter-btn" onclick="filterJobs('translation',this)">🌐 Translation</button>
+      <button class="filter-btn" onclick="filterJobs('copywriting',this)">✍️ Copy Writing</button>
+      <button class="filter-btn" onclick="filterJobs('logodesign',this)">🎨 Logo Design</button>
+    </div>
+  </div>
+  <div class="jobs-grid" id="jobsGrid">
+
+    <!-- ── DATA ENTRY ── -->
+    <div class="job-card" data-cat="dataentry">
+      <div class="job-top"><div class="job-logo">🗂️</div><span class="job-badge badge-remote">Remote</span></div>
+      <div class="job-title">Data Entry Specialist</div>
+      <div class="job-company">Healthcare Provider · Remote</div>
+      <div class="job-tags"><span class="job-tag">Excel</span><span class="job-tag">Google Sheets</span><span class="job-tag">Data Cleaning</span></div>
+      <div class="job-footer"><div class="job-rate">$15–$25<span>/hr</span></div><button class="apply-btn" onclick="openModal('Data Entry Specialist','Healthcare Provider','$15–$25/hr','Accurately input and manage patient records into database systems. High attention to detail and fast typing speed required. Flexible hours.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="dataentry">
+      <div class="job-top"><div class="job-logo">📋</div><span class="job-badge badge-contract">Contract</span></div>
+      <div class="job-title">CRM Data Entry Clerk</div>
+      <div class="job-company">Real Estate Agency · Dubai, UAE</div>
+      <div class="job-tags"><span class="job-tag">CRM</span><span class="job-tag">Data Validation</span><span class="job-tag">Salesforce</span></div>
+      <div class="job-footer"><div class="job-rate">$12–$20<span>/hr</span></div><button class="apply-btn" onclick="openModal('CRM Data Entry Clerk','Real Estate Agency','$12–$20/hr','Update and maintain property listings and client records in Salesforce CRM. Accuracy and speed are essential. Part-time, flexible schedule.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="dataentry">
+      <div class="job-top"><div class="job-logo">🛒</div><span class="job-badge badge-part">Part-Time</span></div>
+      <div class="job-title">E-Commerce Product Data Entry</div>
+      <div class="job-company">Online Retailer · Remote</div>
+      <div class="job-tags"><span class="job-tag">Shopify</span><span class="job-tag">Product Listings</span><span class="job-tag">Image Tagging</span></div>
+      <div class="job-footer"><div class="job-rate">$10–$18<span>/hr</span></div><button class="apply-btn" onclick="openModal('E-Commerce Product Data Entry','Online Retailer','$10–$18/hr','Upload and categorise hundreds of product listings on Shopify. Must be detail-oriented with experience in e-commerce platforms.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="dataentry">
+      <div class="job-top"><div class="job-logo">📊</div><span class="job-badge badge-remote">Remote</span></div>
+      <div class="job-title">Survey &amp; Research Data Encoder</div>
+      <div class="job-company">Market Research Firm · Remote</div>
+      <div class="job-tags"><span class="job-tag">Data Entry</span><span class="job-tag">SPSS</span><span class="job-tag">Accuracy</span></div>
+      <div class="job-footer"><div class="job-rate">$13–$22<span>/hr</span></div><button class="apply-btn" onclick="openModal('Survey & Research Data Encoder','Market Research Firm','$13–$22/hr','Encode and organise large volumes of survey responses into research databases. Strong numerical accuracy and discretion required.')">Apply Now</button></div>
+    </div>
+
+    <!-- ── TRANSLATION ── -->
+    <div class="job-card" data-cat="translation">
+      <div class="job-top"><div class="job-logo">🇫🇷</div><span class="job-badge badge-remote">Remote</span></div>
+      <div class="job-title">French–English Translator</div>
+      <div class="job-company">Legal Firm · Paris / Remote</div>
+      <div class="job-tags"><span class="job-tag">French</span><span class="job-tag">English</span><span class="job-tag">Legal Docs</span></div>
+      <div class="job-footer"><div class="job-rate">$30–$55<span>/hr</span></div><button class="apply-btn" onclick="openModal('French–English Translator','Legal Firm','$30–$55/hr','Translate legal contracts, briefs, and correspondence between French and English. Certification in legal translation is a strong plus.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="translation">
+      <div class="job-top"><div class="job-logo">🇪🇸</div><span class="job-badge badge-contract">Contract</span></div>
+      <div class="job-title">Spanish Localisation Expert</div>
+      <div class="job-company">SaaS Company · Remote</div>
+      <div class="job-tags"><span class="job-tag">Spanish</span><span class="job-tag">UI Localisation</span><span class="job-tag">Crowdin</span></div>
+      <div class="job-footer"><div class="job-rate">$25–$45<span>/hr</span></div><button class="apply-btn" onclick="openModal('Spanish Localisation Expert','SaaS Company','$25–$45/hr','Localise software UI, help docs, and marketing copy into Latin American Spanish. Experience with Crowdin or similar tools preferred.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="translation">
+      <div class="job-top"><div class="job-logo">🇸🇦</div><span class="job-badge badge-remote">Remote</span></div>
+      <div class="job-title">Arabic–English Translator</div>
+      <div class="job-company">News Media Group · Remote</div>
+      <div class="job-tags"><span class="job-tag">Arabic</span><span class="job-tag">English</span><span class="job-tag">Journalism</span></div>
+      <div class="job-footer"><div class="job-rate">$28–$50<span>/hr</span></div><button class="apply-btn" onclick="openModal('Arabic–English Translator','News Media Group','$28–$50/hr','Translate news articles and editorial pieces from Arabic to English under tight deadlines. Native or near-native Arabic proficiency required.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="translation">
+      <div class="job-top"><div class="job-logo">🇩🇪</div><span class="job-badge badge-part">Part-Time</span></div>
+      <div class="job-title">German Technical Translator</div>
+      <div class="job-company">Engineering Firm · Munich / Remote</div>
+      <div class="job-tags"><span class="job-tag">German</span><span class="job-tag">Technical Docs</span><span class="job-tag">CAT Tools</span></div>
+      <div class="job-footer"><div class="job-rate">$32–$58<span>/hr</span></div><button class="apply-btn" onclick="openModal('German Technical Translator','Engineering Firm','$32–$58/hr','Translate engineering manuals and technical specifications from German to English. Experience with CAT tools like SDL Trados is required.')">Apply Now</button></div>
+    </div>
+
+    <!-- ── COPY WRITING ── -->
+    <div class="job-card" data-cat="copywriting">
+      <div class="job-top"><div class="job-logo">📧</div><span class="job-badge badge-remote">Remote</span></div>
+      <div class="job-title">Email Marketing Copywriter</div>
+      <div class="job-company">DTC Brand · Austin, TX</div>
+      <div class="job-tags"><span class="job-tag">Email Copy</span><span class="job-tag">Klaviyo</span><span class="job-tag">Conversion</span></div>
+      <div class="job-footer"><div class="job-rate">$35–$60<span>/hr</span></div><button class="apply-btn" onclick="openModal('Email Marketing Copywriter','DTC Brand','$35–$60/hr','Write high-converting email sequences, promotional campaigns, and automated flows. Must have a proven portfolio with open rate and CTR results.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="copywriting">
+      <div class="job-top"><div class="job-logo">📣</div><span class="job-badge badge-contract">Contract</span></div>
+      <div class="job-title">Ad &amp; Social Media Copywriter</div>
+      <div class="job-company">Digital Agency · London, UK</div>
+      <div class="job-tags"><span class="job-tag">Social Ads</span><span class="job-tag">Meta</span><span class="job-tag">Brand Voice</span></div>
+      <div class="job-footer"><div class="job-rate">$30–$55<span>/hr</span></div><button class="apply-btn" onclick="openModal('Ad & Social Media Copywriter','Digital Agency','$30–$55/hr','Craft punchy ad copy and social captions for multiple client brands. Experience writing for Meta, TikTok, and LinkedIn ads required.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="copywriting">
+      <div class="job-top"><div class="job-logo">📰</div><span class="job-badge badge-part">Part-Time</span></div>
+      <div class="job-title">SEO Blog Copywriter</div>
+      <div class="job-company">SaaS Startup · Remote</div>
+      <div class="job-tags"><span class="job-tag">SEO Writing</span><span class="job-tag">Long-Form</span><span class="job-tag">Surfer SEO</span></div>
+      <div class="job-footer"><div class="job-rate">$25–$45<span>/hr</span></div><button class="apply-btn" onclick="openModal('SEO Blog Copywriter','SaaS Startup','$25–$45/hr','Produce 2–4 SEO-optimised blog articles per week targeting top-of-funnel keywords. Familiarity with Surfer SEO or Clearscope a strong plus.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="copywriting">
+      <div class="job-top"><div class="job-logo">🛍️</div><span class="job-badge badge-remote">Remote</span></div>
+      <div class="job-title">Product Description Copywriter</div>
+      <div class="job-company">Fashion E-Commerce · Remote</div>
+      <div class="job-tags"><span class="job-tag">Product Copy</span><span class="job-tag">Tone of Voice</span><span class="job-tag">E-Commerce</span></div>
+      <div class="job-footer"><div class="job-rate">$22–$40<span>/hr</span></div><button class="apply-btn" onclick="openModal('Product Description Copywriter','Fashion E-Commerce','$22–$40/hr','Write compelling and on-brand product descriptions for hundreds of fashion SKUs. Ability to write in a distinctive brand voice is essential.')">Apply Now</button></div>
+    </div>
+
+    <!-- ── LOGO DESIGN ── -->
+    <div class="job-card" data-cat="logodesign">
+      <div class="job-top"><div class="job-logo">🎨</div><span class="job-badge badge-remote">Remote</span></div>
+      <div class="job-title">Logo &amp; Brand Mark Designer</div>
+      <div class="job-company">Startup Studio · New York, NY</div>
+      <div class="job-tags"><span class="job-tag">Illustrator</span><span class="job-tag">Vector</span><span class="job-tag">Brand Identity</span></div>
+      <div class="job-footer"><div class="job-rate">$40–$75<span>/hr</span></div><button class="apply-btn" onclick="openModal('Logo & Brand Mark Designer','Startup Studio','$40–$75/hr','Design memorable logos and brand marks for early-stage startups. Must deliver source files in AI, EPS, and SVG. Strong minimalist portfolio required.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="logodesign">
+      <div class="job-top"><div class="job-logo">🖊️</div><span class="job-badge badge-contract">Contract</span></div>
+      <div class="job-title">Logo Redesign Specialist</div>
+      <div class="job-company">Retail Chain · Remote</div>
+      <div class="job-tags"><span class="job-tag">Rebrand</span><span class="job-tag">Figma</span><span class="job-tag">Style Guide</span></div>
+      <div class="job-footer"><div class="job-rate">$50–$80<span>/hr</span></div><button class="apply-btn" onclick="openModal('Logo Redesign Specialist','Retail Chain','$50–$80/hr','Modernise and refresh an established retail logo while preserving brand recognition. Deliverables include full brand style guide and all file formats.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="logodesign">
+      <div class="job-top"><div class="job-logo">💎</div><span class="job-badge badge-part">Part-Time</span></div>
+      <div class="job-title">Icon &amp; Logo Illustrator</div>
+      <div class="job-company">App Studio · Remote</div>
+      <div class="job-tags"><span class="job-tag">App Icons</span><span class="job-tag">Illustration</span><span class="job-tag">Figma</span></div>
+      <div class="job-footer"><div class="job-rate">$35–$60<span>/hr</span></div><button class="apply-btn" onclick="openModal('Icon & Logo Illustrator','App Studio','$35–$60/hr','Create app icons and custom logo illustrations for mobile and web products. Clean, pixel-perfect work with strong attention to grid and proportion.')">Apply Now</button></div>
+    </div>
+
+    <div class="job-card" data-cat="logodesign">
+      <div class="job-top"><div class="job-logo">🏪</div><span class="job-badge badge-remote">Remote</span></div>
+      <div class="job-title">Restaurant &amp; Food Brand Logo Designer</div>
+      <div class="job-company">Hospitality Group · Remote</div>
+      <div class="job-tags"><span class="job-tag">Food Branding</span><span class="job-tag">Illustrator</span><span class="job-tag">Print-Ready</span></div>
+      <div class="job-footer"><div class="job-rate">$38–$65<span>/hr</span></div><button class="apply-btn" onclick="openModal('Restaurant & Food Brand Logo Designer','Hospitality Group','$38–$65/hr','Design warm, appetite-driven logos for a growing hospitality group. Experience with food and lifestyle branding required. Print and digital deliverables.')">Apply Now</button></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" class="page">
+  <div class="jobs-hero">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's Build Something<br>Together</h2>
+    <p class="section-sub" style="margin-bottom:0">Whether you're a freelancer seeking work or a company looking for talent — we're here to help.</p>
+  </div>
+  <div class="contact-layout">
+    <div>
+      <h3 class="contact-info-title">Reach Out<br>Anytime</h3>
+      <p class="contact-info-sub">Our team typically responds within 4 business hours. We work across multiple time zones to serve you.</p>
+      <div class="contact-cards">
+        <div class="contact-card"><div class="contact-icon">📧</div><div><div class="contact-card-label">Email Us</div><div class="contact-card-val"><a href="/cdn-cgi/l/email-protection#b3ddd6cbc6c0c7d2dfd6ddc7d4dfdcd1d2dff3d4ded2dadf9dd0dcde" style="color:inherit;text-decoration:none"><span class="__cf_email__" data-cfemail="9cf2f9e4e9efe8fdf0f9f2e8fbf0f3fefdf0dcfbf1fdf5f0b2fff3f1">[email&#160;protected]</span></a></div></div></div>
+        <div class="contact-card"><div class="contact-icon">📞</div><div><div class="contact-card-label">Call Us</div><div class="contact-card-val">+1 (800) 639-8726</div></div></div>
+        <div class="contact-card"><div class="contact-icon">📍</div><div><div class="contact-card-label">Headquarters</div><div class="contact-card-val">142 Innovation Drive, San Francisco, CA 94105</div></div></div>
+        <div class="contact-card"><div class="contact-icon">🕐</div><div><div class="contact-card-label">Office Hours</div><div class="contact-card-val">Mon–Fri, 9am–6pm PST</div></div></div>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <h4 class="contact-form-title">Send Us a Message</h4>
+      <p class="contact-form-sub">Tell us about your needs and we'll get back to you shortly.</p>
+      <div id="contactFormWrap">
+        <form id="contactForm" action="https://formsubmit.co/nexustalentglobal@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Nexus Talent Enquiry">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name <span>*</span></label><input type="text" name="first_name" class="form-input" placeholder="Jane" required></div>
+            <div class="form-group"><label class="form-label">Last Name <span>*</span></label><input type="text" name="last_name" class="form-input" placeholder="Smith" required></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email Address <span>*</span></label><input type="email" name="email" class="form-input" placeholder="jane@company.com" required></div>
+          <div class="form-group"><label class="form-label">I am a…</label><select name="enquiry_type" class="form-select"><option value="freelancer">Freelancer looking for work</option><option value="company">Company looking for talent</option><option value="other">General enquiry</option></select></div>
+          <div class="form-group"><label class="form-label">Message <span>*</span></label><textarea name="message" class="form-textarea" placeholder="Tell us how we can help…" required></textarea></div>
+          <button type="submit" class="submit-btn"><span>Send Message</span><span>→</span></button>
+        </form>
+      </div>
+      <div class="contact-success" id="contactSuccess">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Message Sent!</div>
+        <p class="success-text">Thanks for reaching out. We'll reply within 4 business hours.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLICATION MODAL -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modalJobTitle">Job Title</div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-top:4px" id="modalJobMeta"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="applicationForm">
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:24px;padding:14px 16px;background:rgba(0,229,255,0.06);border-radius:10px;border-left:3px solid var(--accent)" id="modalJobDesc"></p>
+        <form id="applyForm" action="https://formsubmit.co/nexustalentglobal@gmail.com" method="POST">
+          <input type="hidden" name="_subject" id="emailSubject" value="New Freelance Application">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="position" id="hiddenPosition">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name <span>*</span></label><input type="text" name="first_name" class="form-input" placeholder="Jane" required></div>
+            <div class="form-group"><label class="form-label">Last Name <span>*</span></label><input type="text" name="last_name" class="form-input" placeholder="Smith" required></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email <span>*</span></label><input type="email" name="email" class="form-input" placeholder="jane@example.com" required></div>
+          <div class="form-group"><label class="form-label">Phone</label><input type="tel" name="phone" class="form-input" placeholder="+1 (555) 000-0000"></div>
+          <div class="form-group"><label class="form-label">LinkedIn or Portfolio URL</label><input type="url" name="portfolio_url" class="form-input" placeholder="https://linkedin.com/in/yourprofile"></div>
+          <div class="form-group"><label class="form-label">Years of Experience</label><select name="experience" class="form-select"><option value="1-2">1–2 years</option><option value="3-5" selected>3–5 years</option><option value="6-9">6–9 years</option><option value="10+">10+ years</option></select></div>
+          <div class="form-group"><label class="form-label">Availability</label><select name="availability" class="form-select"><option value="immediate">Immediately</option><option value="2weeks">In 2 weeks</option><option value="1month">In 1 month</option><option value="flexible">Flexible / TBD</option></select></div>
+          <div class="form-group"><label class="form-label">Why You're a Great Fit <span>*</span></label><textarea name="cover_letter" class="form-textarea" placeholder="Briefly describe your relevant experience…" required></textarea></div>
+          <p class="form-note">✓ By submitting you agree to our terms. A freelance contract will be sent upon shortlisting.</p>
+          <button type="submit" class="submit-btn" style="margin-top:16px"><span>Submit Application</span><span>🚀</span></button>
+        </form>
+      </div>
+      <div class="success-state" id="successState">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Application Submitted!</div>
+        <p class="success-text">We've received your application for <strong id="confirmedRole"></strong>. Our team will review it and reach out within 48 hours.<br><br>Your freelance contract and company overview have been downloaded automatically. If they didn't start, use the buttons below.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+          <a href="freelance_contract.pdf" download="Nexus_Talent_Freelance_Contract.pdf" class="download-contract-btn">📄 Re-download Contract</a>
+          <a href="company_overview.pdf" download="NexusTalent_Company_Overview.pdf" class="download-contract-btn">🏢 Re-download Company Overview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT FAB + POPUP -->
+<button class="contact-fab" id="contactFab" onclick="togglePopup()" title="Contact Us">💬</button>
+<div class="contact-popup" id="contactPopup">
+  <div class="popup-header">
+    <div class="popup-title">Get in Touch</div>
+    <div class="popup-sub">We typically reply within 4 hours</div>
+  </div>
+  <div class="popup-body">
+    <a href="/cdn-cgi/l/email-protection#39575c414c4a4d58555c574d5e55565b5855795e54585055175a5654" class="popup-row">
+      <span class="popup-icon">📧</span>
+      <div><div class="popup-row-label">Email</div><div class="popup-row-val"><span class="__cf_email__" data-cfemail="86e8e3fef3f58SjFSqSJ6DYAcBJrNGN76hEhcij5vtyJK5G819CvV7Fm">[email&#160;protected]</span></div></div>
+    </a>
+    <a href="tel:+18006398726" class="popup-row">
+      <span class="popup-icon">📞</span>
+      <div><div class="popup-row-label">Phone</div><div class="popup-row-val">+1 (800) 639-8726</div></div>
+    </a>
+    <a href="#" class="popup-row" onclick="showPage('contact',null);togglePopup()">
+      <span class="popup-icon">✉️</span>
+      <div><div class="popup-row-label">Send a message</div><div class="popup-row-val">Open contact form →</div></div>
+    </a>
+  </div>
+  <button class="popup-full-btn" onclick="showPage('contact',null);togglePopup()">Go to Contact Page</button>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  window.togglePopup = function() {
+    const popup = document.getElementById('contactPopup');
+    const fab = document.getElementById('contactFab');
+    popup.classList.toggle('open');
+    fab.textContent = popup.classList.contains('open') ? '✕' : '💬';
+  }
+
+  // Close popup when clicking outside
+  document.addEventListener('click', function(e) {
+    const popup = document.getElementById('contactPopup');
+    const fab = document.getElementById('contactFab');
+    if (popup.classList.contains('open') && !popup.contains(e.target) && e.target !== fab) {
+      popup.classList.remove('open');
+      fab.textContent = '💬';
+    }
+  });
+
+  window.showPage = function(id, link) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if (link) link.classList.add('active');
+    window.scrollTo(0, 0);
+    initReveal();
+  }
+
+  window.filterJobs = function(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.job-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  window.openModal = function(title, company, rate, desc) {
+    document.getElementById('modalJobTitle').textContent = title;
+    document.getElementById('modalJobMeta').textContent = company + ' · ' + rate;
+    document.getElementById('modalJobDesc').textContent = desc;
+    document.getElementById('hiddenPosition').value = title;
+    document.getElementById('emailSubject').value = 'New Application: ' + title;
+    document.getElementById('confirmedRole').textContent = title;
+    document.getElementById('applicationForm').style.display = '';
+    document.getElementById('successState').style.display = 'none';
+    document.getElementById('applyModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  window.closeModal = function closeModal() {
+    document.getElementById('applyModal').classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('applyForm').reset();
+  }
+
+  document.getElementById('applyModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  document.getElementById('applyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    fetch(this.action, { method: 'POST', body: new FormData(this), headers: { 'Accept': 'application/json' } })
+      .then(() => showSuccess()).catch(() => showSuccess());
+  });
+
+  window.showSuccess = function showSuccess() {
+    document.getElementById('applicationForm').style.display = 'none';
+    document.getElementById('successState').style.display = 'block';
+    // Download contract immediately
+    const a1 = document.createElement('a');
+    a1.href = 'freelance_contract.pdf';
+    a1.download = 'Nexus_Talent_Freelance_Contract.pdf';
+    document.body.appendChild(a1);
+    a1.click();
+    document.body.removeChild(a1);
+    // Download company overview with slight delay so browser doesn't block both
+    setTimeout(function() {
+      const a2 = document.createElement('a');
+      a2.href = 'company_overview.pdf';
+      a2.download = 'NexusTalent_Company_Overview.pdf';
+      document.body.appendChild(a2);
+      a2.click();
+      document.body.removeChild(a2);
+    }, 1000);
+  }
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    fetch(this.action, { method: 'POST', body: new FormData(this), headers: { 'Accept': 'application/json' } })
+      .then(() => showContactSuccess()).catch(() => showContactSuccess());
+  });
+
+  window.showContactSuccess = function showContactSuccess() {
+    document.getElementById('contactFormWrap').style.display = 'none';
+    document.getElementById('contactSuccess').style.display = 'block';
+  }
+
+  window.initReveal = function initReveal() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => { el.classList.remove('visible'); obs.observe(el); });
+  }
+  initReveal();
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background =
+      window.scrollY > 30 ? 'rgba(5,5,13,0.95)' : 'rgba(5,5,13,0.75)';
+  });
+</script>
+</body>
+</html>
